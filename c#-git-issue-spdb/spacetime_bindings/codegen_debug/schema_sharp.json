@@ -1,0 +1,300 @@
+{
+	"module": "Sharp",
+	"types": [
+		{
+			"name": "Message",
+			"struct": [
+				{
+					"name": "id",
+					"type": "I32"
+				},
+				{
+					"name": "Sender",
+					"type": "__identity__"
+				},
+				{
+					"name": "Sent",
+					"type": "__timestamp_micros_since_unix_epoch__"
+				},
+				{
+					"name": "Text",
+					"type": "String"
+				}
+			],
+			"table_names": [
+				"message"
+			],
+			"table_name": "message",
+			"primary_key": 0,
+			"primary_key_name": "id",
+			"is_public": [
+				true
+			]
+		},
+		{
+			"name": "User",
+			"struct": [
+				{
+					"name": "Identity",
+					"type": "__identity__"
+				},
+				{
+					"name": "Name",
+					"nested_type": [
+						"Option"
+					],
+					"is_option": true,
+					"type": "String"
+				},
+				{
+					"name": "Online",
+					"type": "Bool"
+				}
+			],
+			"table_names": [
+				"user"
+			],
+			"table_name": "user",
+			"primary_key": 0,
+			"primary_key_name": "Identity",
+			"is_public": [
+				true
+			]
+		}
+	],
+	"reducers": [
+		{
+			"name": "SendMessage",
+			"params": [
+				{
+					"name": "text",
+					"type": "String"
+				}
+			]
+		},
+		{
+			"name": "SetName",
+			"params": [
+				{
+					"name": "name",
+					"type": "String"
+				}
+			]
+		}
+	],
+	"tables": [
+		{
+			"name": "message",
+			"type_idx": 0,
+			"primary_key": 0,
+			"primary_key_name": "id",
+			"unique_indexes": [
+				{
+					"name": "id",
+					"type": "I32",
+					"constraint_name": "message_id_key"
+				}
+			],
+			"is_public": true
+		},
+		{
+			"name": "user",
+			"type_idx": 1,
+			"primary_key": 0,
+			"primary_key_name": "Identity",
+			"unique_indexes": [
+				{
+					"name": "Identity",
+					"type": "__identity__",
+					"constraint_name": "user_Identity_key"
+				}
+			],
+			"is_public": true
+		}
+	],
+	"type_map": {
+		"__identity__": "PackedByteArray",
+		"__connection_id__": "PackedByteArray",
+		"__timestamp_micros_since_unix_epoch__": "int",
+		"__time_duration_micros__": "int",
+		"U128": "PackedByteArray",
+		"I8": "int",
+		"I16": "int",
+		"I32": "int",
+		"I64": "int",
+		"U8": "int",
+		"U16": "int",
+		"U32": "int",
+		"U64": "int",
+		"F32": "float",
+		"F64": "float",
+		"String": "String",
+		"Bool": "bool",
+		"Nil": "null",
+		"Vector4": "Vector4",
+		"Vector4I": "Vector4i",
+		"Vector3": "Vector3",
+		"Vector3I": "Vector3i",
+		"Vector2": "Vector2",
+		"Vector2I": "Vector2i",
+		"Quaternion": "Quaternion",
+		"Color": "Color",
+		"Plane": "Plane",
+		"Message": "SharpMessage",
+		"User": "SharpUser"
+	},
+	"meta_type_map": {
+		"I8": "i8",
+		"I16": "i16",
+		"I32": "i32",
+		"I64": "i64",
+		"U8": "u8",
+		"U16": "u16",
+		"U32": "u32",
+		"U64": "u64",
+		"U128": "u128",
+		"F32": "f32",
+		"F64": "f64",
+		"String": "string",
+		"Bool": "bool",
+		"Nil": "nil",
+		"Vector4": "vector4",
+		"Vector4I": "vector4i",
+		"Vector3": "vector3",
+		"Vector3I": "vector3i",
+		"Vector2": "vector2",
+		"Vector2I": "vector2i",
+		"Quaternion": "quaternion",
+		"Color": "color",
+		"__identity__": "identity",
+		"__connection_id__": "connection_id",
+		"__timestamp_micros_since_unix_epoch__": "i64",
+		"__time_duration_micros__": "i64",
+		"Message": "SharpMessage",
+		"User": "SharpUser"
+	},
+	"typespace": [
+		{
+			"Product": {
+				"elements": [
+					{
+						"name": {
+							"some": "id"
+						},
+						"algebraic_type": {
+							"I32": []
+						}
+					},
+					{
+						"name": {
+							"some": "Sender"
+						},
+						"algebraic_type": {
+							"Product": {
+								"elements": [
+									{
+										"name": {
+											"some": "__identity__"
+										},
+										"algebraic_type": {
+											"U256": []
+										}
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": {
+							"some": "Sent"
+						},
+						"algebraic_type": {
+							"Product": {
+								"elements": [
+									{
+										"name": {
+											"some": "__timestamp_micros_since_unix_epoch__"
+										},
+										"algebraic_type": {
+											"I64": []
+										}
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": {
+							"some": "Text"
+						},
+						"algebraic_type": {
+							"String": []
+						}
+					}
+				]
+			}
+		},
+		{
+			"Product": {
+				"elements": [
+					{
+						"name": {
+							"some": "Identity"
+						},
+						"algebraic_type": {
+							"Product": {
+								"elements": [
+									{
+										"name": {
+											"some": "__identity__"
+										},
+										"algebraic_type": {
+											"U256": []
+										}
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": {
+							"some": "Name"
+						},
+						"algebraic_type": {
+							"Sum": {
+								"variants": [
+									{
+										"name": {
+											"some": "some"
+										},
+										"algebraic_type": {
+											"String": []
+										}
+									},
+									{
+										"name": {
+											"some": "none"
+										},
+										"algebraic_type": {
+											"Product": {
+												"elements": []
+											}
+										}
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": {
+							"some": "Online"
+						},
+						"algebraic_type": {
+							"Bool": []
+						}
+					}
+				]
+			}
+		}
+	]
+}
